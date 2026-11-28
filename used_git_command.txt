@@ -1,0 +1,44 @@
+GIT COMMANDS I HAVE USED SO FAR
+===============================
+git status 
+	-- check status
+
+git branch 
+	-- check current branch
+
+dir 
+	-- list of directory in current branch
+
+git switch -c my-first-branch
+	-- create new branch "my-first-branch" and switch to that branch
+
+git switch add-sorting
+	-- switch to this add-sorting branch
+
+git switch main
+	-- switch to main branch
+
+git branch -M main
+        --Named the main branch "main".
+
+Set-Content pragctice.txt "Hello from my branch"
+	--Create a file to practice with
+
+------------------------------------------------------------
+git add git_command.txt
+git commit -m "Add git commands cheat sheet"
+	--git add puts the file in the basket, and git commit saves it. This save belongs only to my-first-branch.
+
+git push -u origin my-first-branch
+	--Uploads this branch to GitHub. -u remembers it, so later you can just use git push.
+
+git switch main
+git merge my-first-branch
+git push
+	--Go to main, bring in the work from your branch, then upload.
+
+git push -u origin main
+	--direct push to main branch (not recommended)
+----------------------------------------------------------
+git pull origin main --rebase
+    Download what is on GitHub and put my commits on top. This fixes the rejected push.
