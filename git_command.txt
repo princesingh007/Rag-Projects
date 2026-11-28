@@ -1,0 +1,134 @@
+GIT COMMANDS CHEAT SHEET
+========================
+Words in <angle brackets> are placeholders for your own values.
+
+
+1. SETUP
+--------
+git --version                                  Shows the installed Git version.
+git config --global user.name "Name"           Sets your name on commits.
+git config --global user.email "you@x.com"     Sets your email on commits.
+git config --list                              Shows all your settings.
+git help <command>                             Opens the manual for a command, e.g. git help commit.
+
+
+2. START A REPO
+---------------
+git init                                       Turns the current folder into a Git repo.
+git clone <url>                                Downloads a copy of a GitHub repo to your computer.
+
+
+3. DAILY WORK: SAVE CHANGES
+---------------------------
+git status                                     Shows what changed, what is staged and what is untracked.
+git add <file>                                 Puts one file in the basket (staging area).
+git add .                                      Puts all changed files in the basket.
+git commit -m "message"                        Saves a snapshot of the basket with a note.
+git commit -am "message"                       Adds and commits already-tracked files in one step (skips new files).
+git diff                                       Shows line-by-line changes not yet staged.
+git diff --staged                              Shows changes that are in the basket.
+
+
+4. SEE HISTORY
+--------------
+git log                                        Shows the full list of commits.
+git log --oneline                              Shows a short one-line-per-commit list.
+git log --oneline --graph --all                Shows history as a branch drawing.
+git show <commit>                              Shows what one commit changed.
+git blame <file>                               Shows who last changed each line of a file.
+
+
+5. BRANCHES
+-----------
+git branch                                     Lists local branches.
+git branch -a                                  Lists local and remote branches.
+git branch <name>                              Creates a branch but does not move to it.
+git switch <name>                              Moves to an existing branch.
+git switch -c <name>                           Creates a branch and moves to it.
+git checkout <name>                            The older way to switch branches.
+git checkout -b <name>                         The older way to create and switch.
+git branch -d <name>                           Deletes a merged branch.
+git branch -D <name>                           Force-deletes a branch, even if unmerged.
+git branch -M main                             Renames the current branch to main.
+git merge <name>                               Brings that branch's work into your current branch.
+git rebase <branch>                            Replays your commits on top of another branch (cleaner history).
+
+
+6. REMOTE (GITHUB)
+------------------
+git remote add origin <url>                    Links your repo to a GitHub URL, nicknamed origin.
+git remote -v                                  Shows the linked URLs.
+git remote set-url origin <url>                Changes the linked URL.
+git remote remove origin                       Removes the link.
+git push -u origin <branch>                    Uploads a branch and remembers it.
+git push                                       Uploads commits on the current branch.
+git push origin --delete <branch>              Deletes a branch on GitHub.
+git fetch                                      Downloads GitHub's changes but does not apply them.
+git pull                                       Downloads and applies GitHub's changes (fetch + merge).
+git pull --rebase                              Downloads, then puts your commits on top.
+
+
+7. UNDO MISTAKES
+----------------
+git restore <file>                             Throws away unsaved edits to a file. CANNOT BE UNDONE.
+git restore --staged <file>                    Takes a file out of the basket, keeping your edits.
+git commit --amend -m "new msg"                Fixes the last commit's message or contents. Don't do this after pushing.
+git revert <commit>                            Makes a new commit that cancels an old one. Safe for shared work.
+git reset --soft HEAD~1                        Undoes the last commit but keeps changes in the basket.
+git reset --mixed HEAD~1                       Undoes the last commit and keeps changes in your files.
+git reset --hard HEAD~1                        Undoes the last commit AND DELETES the changes. DANGEROUS.
+git clean -fd                                  Deletes untracked files and folders. DANGEROUS.
+git reflog                                     Shows everything you did, so you can recover lost commits.
+
+
+8. STASH (PUT WORK ASIDE)
+-------------------------
+git stash                                      Hides your unsaved changes temporarily.
+git stash list                                 Shows your stashes.
+git stash pop                                  Brings back the latest stash and removes it from the list.
+git stash apply                                Brings back a stash but keeps it in the list.
+git stash drop                                 Deletes a stash.
+
+
+9. TAGS (BOOKMARKS, LIKE VERSIONS)
+----------------------------------
+git tag v1.0                                   Marks the current commit as v1.0.
+git tag                                        Lists tags.
+git push origin v1.0                           Uploads a tag.
+
+
+10. OTHER HANDY COMMANDS
+------------------------
+git rm <file>                                  Deletes a file and stages the deletion.
+git mv <old> <new>                             Renames or moves a file.
+git cherry-pick <commit>                       Copies one commit onto your current branch.
+git restore --source=<commit> <file>           Gets an old version of a file.
+.gitignore (a file, not a command)             Lists files Git should ignore, such as venv/, .env and __pycache__/.
+
+
+THE 6 YOU WILL USE 90% OF THE TIME
+----------------------------------
+git status
+git add .
+git commit -m "message"
+git push
+git pull
+git switch -c <new-branch>
+
+
+TYPICAL WORKFLOW
+----------------
+git pull                       # get latest
+git switch -c my-feature       # new branch
+(edit files)
+git add .                      # basket
+git commit -m "message"        # save
+git push -u origin my-feature  # upload
+Then open a Pull Request on GitHub and merge it.
+
+
+SAFETY TIPS
+-----------
+- Before any command marked DANGEROUS, run "git status" to check what you will lose.
+- Never put passwords or API keys in a commit. Add them to .gitignore.
+- Commands with --hard, --force or -D can permanently delete work, so be careful with them.
